@@ -1,0 +1,49 @@
+#map{position:absolute; top:50px; bottom:0; width:99%;}
+
+/* Style du texte et du fond */
+#bandeau {
+    width: 100%;
+    height: 50px;
+    background-color: #009999;
+    /* On crée un dégradé qui inclut la barre brillante blanche */
+    background: linear-gradient(
+        120deg, 
+        #007979 30%, 
+        rgba(255,255,255,0.5) 50%, 
+        #007979 70%
+    );
+    background-size: 200% 100%; /* On élargit le fond pour pouvoir le faire défiler */
+    animation: shiny 3s infinite linear; /* On lance l'animation */
+    
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    position: relative;
+    overflow: hidden; /* Pour que le reflet ne dépasse pas du bandeau */
+}
+
+/* L'animation qui fait bouger le reflet */
+@keyframes shiny {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Style de la carte Leaflet */
+#map {
+    position: absolute; 
+    top: 50px; 
+    bottom: 0; 
+    width: 100%;
+}
+
+/* On donne un peu d'espace à l'emoji */
+.emoji {
+    margin-left: 10px;
+    font-size: 1.5rem;
+}
